@@ -1,6 +1,5 @@
 # verify.ps1
 # Pre-flight environment check for the "From Backlog to Product" workshop.
-# Run this BEFORE the workshop starts. Green = ready. Red = grab a helper.
 
 $ErrorActionPreference = "Continue"
 $checks = @()
@@ -33,7 +32,7 @@ Check "Node.js >= 20" {
 
 Check "npm available" {
     npm --version
-} "Reinstall Node — npm ships with it."
+} "Reinstall Node (npm ships with it)."
 
 Check "Git installed" {
     (git --version) -replace "git version ",""
@@ -41,20 +40,18 @@ Check "Git installed" {
 
 Check "Copilot CLI installed" {
     copilot --version 2>&1 | Select-Object -First 1
-} "Install: npm install -g @github/copilot or follow internal install doc."
+} "Install: npm install -g @github/copilot"
 
 Check "Copilot CLI authenticated" {
-    # Wrap in a job with a 10s timeout: `copilot auth status` can hang when run
-    # from a non-interactive script context (no TTY).
     $job = Start-Job -ScriptBlock { copilot auth status 2>&1 | Out-String }
     if (Wait-Job $job -Timeout 10) {
         $out = Receive-Job $job
         Remove-Job $job
         if ($out -match "logged in|authenticated") { "authenticated" } else { $null }
     } else {
-        Stop-Job $job; Remove-Job $job -Force
-        # Treat hang as "unknown" rather than failing — common in script contexts
-        "skipped (timed out — run 'copilot auth status' manually to confirm)"
+        Stop-Job $job
+        Remove-Job $job -Force
+        "skipped (timed out - run 'copilot auth status' manually)"
     }
 } "Run: copilot login"
 
@@ -67,15 +64,18 @@ Check "ADO project reachable" {
     $org = $env:ADO_ORG
     $project = $env:ADO_PROJECT
     if (-not $org -or -not $project) { return $null }
-    # Try both URL formats: new (dev.azure.com) and legacy (visualstudio.com)
+
     $urls = @(
         "https://dev.azure.com/$org/$project",
         "https://$org.visualstudio.com/$project"
     )
+
     foreach ($url in $urls) {
         try {
             $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop
-            if ($r.StatusCode -eq 200 -or $r.StatusCode -eq 203) { return "$($r.StatusCode) OK ($url)" }
+            if ($r.StatusCode -eq 200 -or $r.StatusCode -eq 203) {
+                return "$($r.StatusCode) OK ($url)"
+            }
         } catch { continue }
     }
     return $null
@@ -105,7 +105,7 @@ Check "az signed in" {
 
 Check "spec file present" {
     if (Test-Path ".\spec\oncall-handoff-notes.md") { "found" } else { $null }
-} "Make sure you cloned the full repo. Spec lives at spec/oncall-handoff-notes.md."
+} "Make sure you cloned the full repo."
 
 Check "all 6 skills present" {
     $expected = @("spec-to-plan","plan-to-backlog","backlog-breakdown","backlog-organizer","pr-review","pr-summarizer")
@@ -114,8 +114,10 @@ Check "all 6 skills present" {
 } "Re-clone the repo. Skills should be in .github/skills/<skill-name>/SKILL.md."
 
 Write-Host "`n=== Summary ===`n" -ForegroundColor Cyan
+
 $pass = ($checks | Where-Object Status -eq "PASS").Count
 $fail = ($checks | Where-Object Status -eq "FAIL").Count
+
 Write-Host "Passed: $pass" -ForegroundColor Green
 Write-Host "Failed: $fail" -ForegroundColor ($(if ($fail -gt 0) { "Red" } else { "Green" }))
 

@@ -2,7 +2,7 @@
 
 > A 90-minute hands-on lab for PMs and Engineers. Build a real product end-to-end using **Copilot CLI**, **ADO MCP**, **WorkIQ**, and reusable **Skills** — going from a spec, to a backlog, to working code, to a reviewed PR, to a burndown dashboard.
 
-**Speakers:** Many Ndoro · Shayon Gupta · Tyler Gunter · Youssef Ouenniche
+**Speakers:** Mandy Ndoro · Shayon Gupta · Tyler Gunter · Youssef Ouenniche
 
 ---
 
@@ -36,6 +36,23 @@ Your facilitator will provide the workshop ADO values during the meeting.
 
 **Pre-flight checks:**
 
+Before running the verification script, ensure you have:
+
+- **PowerShell 7.x** (required):
+  ```powershell
+  winget upgrade --id Microsoft.PowerShell
+  ```
+- **npm** (required for the workshop):
+  ```powershell
+  winget install OpenJS.NodeJS.LTS
+  ```
+- **WorkIQ** (required for Phase 4 F6):
+  ```powershell
+  npm install -g @microsoft/workiq
+  ```
+
+Then run the verification script:
+
 ```powershell
 .\verify.ps1
 ```
@@ -58,8 +75,8 @@ Later, in **Phase 4**, you'll build **F6 (Import suggested notes from WorkIQ)**,
 !code workiq/demo-icm-email.md
 ```
 
-1. **Pair up** with the person next to you and swap email addresses.
-2. Open `workiq/demo-icm-email.md`, paste the **Subject** and **Body** into a new Outlook email **to your buddy**, and send it. (You'll get theirs too — now you both have inbound context.)
+1. Open `workiq/demo-icm-email.md` and review the **Subject** and **Body**.
+2. Paste the content into a new Outlook email and send it **to one of the workshop leaders** (Mandy Ndoro, Shayon Gupta, Tyler Gunter, or Youssef Ouenniche).
 3. **Carry on with the rest of setup.** WorkIQ takes ~2 minutes to pick up the email, so let it bake while you configure ADO and run Phases 1–3.
 
 > **Why a real email?** WorkIQ draws on your actual work context. Sending the IcM gives F6 something genuine to surface — and gets you used to how WorkIQ ingests context. (If it hasn't ingested by the time you reach F6, that's fine: the import script still has a mock-mode fallback.)

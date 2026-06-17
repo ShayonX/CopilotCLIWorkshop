@@ -6,6 +6,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "build:client": "npm install --prefix client && npm run build --prefix client",
+    "import:workiq": "node scripts/import-workiq.js",
     "test": "jest --runInBand"
   },
   "dependencies": {

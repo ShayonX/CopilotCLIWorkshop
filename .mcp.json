@@ -3,7 +3,7 @@
     "ado": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "REPLACE_WITH_ORG"],
+      "args": ["-y", "@azure-devops/mcp", "o365exchange"],
       "tools": ["*"]
     }
   }

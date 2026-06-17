@@ -6,6 +6,27 @@
 
 ---
 
+## What you'll build
+
+By the end of the lab you'll have a working **On-Call Handoff Notes** app — a place to capture
+structured context for the next on-call engineer, plus a WorkIQ-powered import that surfaces
+handoff-worthy notes from your emails, Teams chats, and meetings.
+
+### Create a handoff note
+
+Capture title, service/area, severity, details, and a suggested action in under two minutes.
+
+![Create a handoff note form, with fields for title, service/area, severity, details, suggested action, and author, alongside a "Why this matters" panel explaining the urgent/watch/info severities.](docs/screenshots/create-handoff-note.png)
+
+### Browse all notes (with WorkIQ suggestions)
+
+See every note newest-first, with WorkIQ-suggested notes surfaced at the top for you to accept,
+edit, or dismiss.
+
+![All handoff notes view showing WorkIQ-suggested notes you can accept, edit, or dismiss, followed by saved notes tagged by severity.](docs/screenshots/all-handoff-notes.png)
+
+---
+
 ## Quick start
 
 ```powershell
@@ -409,6 +430,7 @@ What changed in this repo in the last 24 hours?
 ├── tests/server.test.js          # One passing smoke test
 ├── data/                         # SQLite file will live here
 ├── docs/                         # backlog-organizer writes dashboard.html here
+│   └── screenshots/              # README screenshots of the finished app
 ├── .workshop/                    # spec-to-plan writes backlog.json here
 ├── .mcp.json                     # ADO MCP server config (edit org)
 ├── .github/
@@ -423,22 +445,6 @@ What changed in this repo in the last 24 hours?
 ├── verify.ps1                    # Pre-flight env check
 ├── package.json
 └── README.md                     # You are here
-```
-
----
-
-## Fallback branches
-
-If you fall behind, you can catch up at any phase boundary:
-
-- `phase-3-fallback` — backlog generated, dashboard rendered (start of Phase 4)
-- `phase-5-fallback` — full app implemented, ready for review (start of Phase 5)
-- `phase-6-fallback` — PR merged, ready for the final dashboard run
-
-```powershell
-git fetch origin
-git checkout phase-3-fallback
-npm install
 ```
 
 ---

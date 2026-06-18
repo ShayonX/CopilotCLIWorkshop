@@ -16,7 +16,7 @@
 
 ---
 
-**To:** `<your workshop buddy>`
+**To:** `<workshop leader> - example: youenniche@microsoft.com`
 
 **Subject:** `[IcM 0123456] SEV-2 — AuthService elevated 5xx / token-validation latency (mitigated, watch overnight)`
 

@@ -25,6 +25,11 @@ edit, or dismiss.
 
 ![All handoff notes view showing WorkIQ-suggested notes you can accept, edit, or dismiss, followed by saved notes tagged by severity.](docs/screenshots/all-handoff-notes.png)
 
+> **Want to see where this is headed?** A finished reference implementation lives in
+> [`completed-example/`](completed-example/) — a fully runnable copy of the app (F1, F2, and the
+> WorkIQ import F6) with tests. Browse it to preview the end-result, or compare it against your own
+> build. The repo root stays the starter scaffold.
+
 ---
 
 ## Quick start
@@ -428,6 +433,7 @@ What changed in this repo in the last 24 hours?
 │   └── demo-icm-email.md         # Dummy IcM email to seed WorkIQ context — send during Phase 0
 ├── src/server.js                 # Hello-world Express app — your starting point
 ├── tests/server.test.js          # One passing smoke test
+├── completed-example/            # Finished reference app (F1, F2, F6) — runnable, with tests
 ├── data/                         # SQLite file will live here
 ├── docs/                         # backlog-organizer writes dashboard.html here
 │   └── screenshots/              # README screenshots of the finished app

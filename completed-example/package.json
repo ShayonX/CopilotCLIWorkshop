@@ -1,0 +1,24 @@
+{
+  "name": "oncall-handoff-notes",
+  "version": "0.1.0",
+  "description": "Workshop starter: From Backlog to Product with Copilot CLI",
+  "license": "MIT",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "build:client": "npm install --prefix client && npm run build --prefix client",
+    "import:workiq": "node scripts/import-workiq.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
